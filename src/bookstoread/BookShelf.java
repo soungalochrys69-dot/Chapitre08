@@ -5,22 +5,23 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class BookShelf {
-    private final List<String> books = new ArrayList<>();
+    private final List<Book> books = new ArrayList<>();
 
-    public List<String> books() {
+    public List<Book> books() {
         return Collections.unmodifiableList(books);
     }
 
-    public void add(String... booksToAdd) {
+    public void add(Book... booksToAdd) {
         Arrays.stream(booksToAdd).forEach(books::add);
     }
 
-    public List<String> arrange() {
+    public List<Book> arrange() {
         return books.stream()
-                .sorted(Comparator.naturalOrder()) // ← trie sans modifier l'original
-                .collect(java.util.stream.Collectors.toList());
+                // Tri en comparant les titres des objets Book
+                .sorted(Comparator.comparing(Book::getTitle))
+                .collect(Collectors.toList());
     }
-
 }
