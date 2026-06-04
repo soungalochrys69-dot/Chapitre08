@@ -56,4 +56,5 @@ public class BookShelfSpec {
         List<String> books = shelf.arrange();
         assertEquals(Arrays.asList("Code Complete", "Effective Java", "The Mythical Man-Month"), books, () -> "Books in a bookshelf should be arranged lexicographically by book title");
     }
+    
 }
